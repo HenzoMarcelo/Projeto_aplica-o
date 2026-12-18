@@ -16,7 +16,6 @@ Prisma
 ### Perfil
 * Foto do perfil
 * Nome de usuário
-* Uma ou mais Tags com os principais gostos do usuário
 * Bio
 
 ### Publicações
@@ -28,8 +27,7 @@ Prisma
 * Curtir publicações(Influencia as recomendações do feed)
 * É possível favoritar publicações
 
-### Sistema de pontos
-* A quantidade de publicações e pesquisas que o usuário fizer resulta no ganho de pontos que podem ser utilizados para adquirir: moldura de perfil, fonte estilizada de perfil, cor do campo de bio (que pode combinar com a moldura).
+
 
 ### Coleções
 
@@ -39,7 +37,7 @@ Prisma
 
 ### Exploração
 
-* Feed de publicações recomendadas, com base no gosto do usuário
+* Feed de publicações 
 * Pesquisa de conteúdos
 * Filtros por categorias, período de tempo
 * Exibição das publicações em formato de mosaico

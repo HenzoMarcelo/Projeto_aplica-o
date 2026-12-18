@@ -1,0 +1,176 @@
+#root {
+  min-height: 100vh;
+}
+
+.login-container {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #f8f7f5;
+}
+
+/* LADO DO LOGIN */
+
+.login-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: 460px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 48px 32px;
+}
+
+.brand {
+  margin-bottom: 64px;
+}
+
+.brand h1 {
+  font-size: 2.5rem;
+  color: #292631;
+  letter-spacing: -2px;
+}
+
+.brand h1 span {
+  color: #8b5cf6;
+}
+
+.brand p {
+  color: #85818d;
+  font-size: 0.9rem;
+  margin-top: 4px;
+}
+
+.login-content h2 {
+  font-size: 2rem;
+  color: #292631;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  color: #85818d;
+  margin-bottom: 36px;
+  line-height: 1.5;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-bottom: 22px;
+}
+
+.form-group label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #393541;
+}
+
+.form-group input {
+  padding: 15px;
+  border: 1px solid #e2dfe7;
+  border-radius: 10px;
+  background: #fff;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border 0.2s, box-shadow 0.2s;
+}
+
+.form-group input:focus {
+  border-color: #8b5cf6;
+  box-shadow: 0 0 0 3px #8b5cf620;
+}
+
+form button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 10px;
+  background: #8b5cf6;
+  color: white;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+form button:hover {
+  background: #7544df;
+  transform: translateY(-2px);
+}
+
+.register-text {
+  margin-top: 28px;
+  text-align: center;
+  color: #85818d;
+  font-size: 0.9rem;
+}
+
+.register-text a {
+  color: #8b5cf6;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.register-text a:hover {
+  text-decoration: underline;
+}
+
+/* LADO DECORATIVO */
+
+.login-decoration {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px;
+  background: linear-gradient(145deg, #8b5cf6, #5732a8);
+  color: white;
+}
+
+.decoration-content {
+  max-width: 460px;
+}
+
+.decoration-content h2 {
+  font-size: 3rem;
+  line-height: 1.15;
+  letter-spacing: -1.5px;
+  margin-bottom: 24px;
+}
+
+.decoration-content p {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: #e9ddff;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 800px) {
+  .login-container {
+    grid-template-columns: 1fr;
+  }
+
+  .login-card {
+    min-height: 100vh;
+  }
+
+  .login-decoration {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .login-card {
+    padding: 32px 24px;
+  }
+
+  .brand {
+    margin-bottom: 48px;
+  }
+
+  .login-content h2 {
+    font-size: 1.7rem;
+  }
+}

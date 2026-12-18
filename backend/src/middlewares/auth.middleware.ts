@@ -40,7 +40,7 @@ export function authenticateToken(
 
     if (
       typeof payload === "string" ||
-      typeof payload.sub !== "string" ||
+      !payload.sub ||
       !payload.username
     ) {
       return res.status(401).json({
@@ -48,9 +48,17 @@ export function authenticateToken(
       });
     }
 
+    const userId = Number(payload.sub);
+
+    if (!Number.isInteger(userId) || userId <= 0) {
+      return res.status(401).json({
+        error: "Identificador de usuário inválido.",
+      });
+    }
+
     req.user = {
-      sub: Number(payload.sub),
-      username: payload.username as string,
+      sub: userId,
+      username: String(payload.username),
     };
 
     return next();
@@ -60,4 +68,3 @@ export function authenticateToken(
     });
   }
 }
-

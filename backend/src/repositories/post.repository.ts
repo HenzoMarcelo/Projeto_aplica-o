@@ -2,8 +2,16 @@ import { pool } from "../db.js";
 
 export async function findAllPosts() {
   const result = await pool.query(`
-    SELECT p.id, p.author_id, p.title, p.description,
-           p.image, p.created_at, p.updated_at, u.username
+    SELECT
+      p.id,
+      p.author_id,
+      p.title,
+      p.description,
+      p.image,
+      p.created_at,
+      p.updated_at,
+      u.username,
+      u.profile_image
     FROM posts p
     JOIN users u ON u.id = p.author_id
     ORDER BY p.created_at DESC
@@ -69,11 +77,39 @@ export async function updatePostById(
 }
 
 export async function deletePostById(id: number, authorId: number) {
-  const result = await pool.query(
-    "DELETE FROM posts WHERE id = $1 AND author_id = $2 RETURNING id",
-    [id, authorId]
-  );
+  const client = await pool.connect();
 
-  return result.rows.length > 0;
+  try {
+    await client.query("BEGIN");
+
+    const post = await client.query(
+      "SELECT id FROM posts WHERE id = $1 AND author_id = $2",
+      [id, authorId]
+    );
+
+    if (post.rows.length === 0) {
+      await client.query("ROLLBACK");
+      return false;
+    }
+
+    await client.query("DELETE FROM likes WHERE post_id = $1", [id]);
+    await client.query("DELETE FROM comments WHERE post_id = $1", [id]);
+    await client.query("DELETE FROM favorites WHERE post_id = $1", [id]);
+    await client.query("DELETE FROM post_tags WHERE post_id = $1", [id]);
+    await client.query("DELETE FROM album_posts WHERE post_id = $1", [id]);
+
+    await client.query(
+      "DELETE FROM posts WHERE id = $1 AND author_id = $2",
+      [id, authorId]
+    );
+
+    await client.query("COMMIT");
+
+    return true;
+  } catch (error) {
+    await client.query("ROLLBACK");
+    throw error;
+  } finally {
+    client.release();
+  }
 }
-

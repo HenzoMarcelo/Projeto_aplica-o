@@ -52,23 +52,35 @@ export async function createPost(
     }
 
     if (
-      (description !== undefined && description !== null && typeof description !== "string") ||
-      (image !== undefined && image !== null && typeof image !== "string")
+      (description !== undefined &&
+        description !== null &&
+        typeof description !== "string") ||
+      (image !== undefined &&
+        image !== null &&
+        typeof image !== "string")
     ) {
-      return res.status(400).json({ error: "Descrição ou imagem inválida." });
+      return res.status(400).json({
+        error: "Descrição ou imagem inválida.",
+      });
     }
+
+    const imagePath = req.file
+      ? `/uploads/posts/${req.file.filename}`
+      : image ?? null;
 
     const post = await postService.createPost(
       authorId,
       title.trim(),
       description ?? null,
-      image ?? null
+      imagePath
     );
 
     return res.status(201).json(post);
   } catch (error) {
     console.error(error);
-    return res.status(500).json({ error: "Erro ao criar publicação." });
+    return res.status(500).json({
+      error: "Erro ao criar publicação.",
+    });
   }
 }
 
@@ -146,4 +158,3 @@ export async function deletePost(
     return res.status(500).json({ error: "Erro ao excluir publicação." });
   }
 }
-

@@ -1,9 +1,10 @@
-
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import {
   createUser,
   findUserByEmail,
+  findUserById,
+  updateUserProfile,
 } from "../repositories/user.repository.js";
 
 function getJwtSecret(): string {
@@ -58,10 +59,10 @@ export async function login(email: string, password: string) {
   }
 
   const token = jwt.sign(
-  { sub: String(user.id), username: user.username },
-  getJwtSecret(),
-  { expiresIn: "1h" }
-);
+    { sub: String(user.id), username: user.username },
+    getJwtSecret(),
+    { expiresIn: "1h" }
+  );
 
   return {
     user: {
@@ -73,3 +74,40 @@ export async function login(email: string, password: string) {
   };
 }
 
+export async function getProfile(userId: number) {
+  const user = await findUserById(userId);
+
+  if (!user) {
+    throw new Error("Usuário não encontrado.");
+  }
+
+  return user;
+}
+
+export async function editProfile(
+  userId: number,
+  username: string,
+  bio: string | null,
+  profileImage: string | null
+) {
+  if (!username?.trim()) {
+    throw new Error("O nome de usuário é obrigatório.");
+  }
+
+  if (username.trim().length > 50) {
+    throw new Error("O nome de usuário deve ter no máximo 50 caracteres.");
+  }
+
+  const user = await updateUserProfile(
+    userId,
+    username.trim(),
+    bio?.trim() || null,
+    profileImage?.trim() || null
+  );
+
+  if (!user) {
+    throw new Error("Usuário não encontrado.");
+  }
+
+  return user;
+}

@@ -34,3 +34,33 @@ export async function createUser(
 
   return result.rows[0];
 }
+
+export async function findUserById(userId: number) {
+  const result = await pool.query(
+    `SELECT id, username, email, profile_image, bio, created_at
+     FROM users
+     WHERE id = $1`,
+    [userId]
+  );
+
+  return result.rows[0] ?? null;
+}
+
+export async function updateUserProfile(
+  userId: number,
+  username: string,
+  bio: string | null,
+  profileImage: string | null
+) {
+  const result = await pool.query(
+    `UPDATE users
+     SET username = $1,
+         bio = $2,
+         profile_image = $3
+     WHERE id = $4
+     RETURNING id, username, email, profile_image, bio, created_at`,
+    [username, bio, profileImage, userId]
+  );
+
+  return result.rows[0] ?? null;
+}
